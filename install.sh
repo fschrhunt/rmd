@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs rmd from its release: the archive for this computer, checked
 # against the release's checksums, into ~/.local/bin (or $RMD_INSTALL_DIR).
-# Run it again to update, or let update (rmd.update) do it.
+# update keeps it current once installed (see below); running this again also updates., or let update (rmd.update) do it.
 #
 #   curl -fsSL https://get.fschrhunt.com/rmd/install.sh | sh
 #   curl -fsSL https://get.fschrhunt.com/rmd/install.sh | sh -s -- --version v1.0.0
@@ -89,6 +89,19 @@ cp "$work/rmd" "$dir/.rmd.next"
 chmod 755 "$dir/.rmd.next"
 mv -f "$dir/.rmd.next" "$dir/rmd"
 echo "Installed $dir/rmd"
+
+# Hand future updates to update (github.com/arocomputer/update) when it's
+# installed: this release's rmd.update goes in update's folder, pointed at this
+# install. An existing file is the owner's and stays as it is.
+if command -v update >/dev/null 2>&1; then
+  if [ "$(id -u)" = 0 ]; then policies=/etc/update; else policies=${XDG_CONFIG_HOME:-$HOME/.config}/update; fi
+  if [ ! -e "$policies/rmd.update" ] && fetch "$releases/download/$version/rmd.update" "$work/rmd.update" 2>/dev/null; then
+    mkdir -p "$policies"
+    { cat "$work/rmd.update"; printf 'path %s/rmd\n' "$(cd "$dir" && pwd)"; } > "$policies/rmd.update"
+    chmod 644 "$policies/rmd.update"
+    echo "update keeps rmd current: $policies/rmd.update"
+  fi
+fi
 
 case ":$PATH:" in
   *":$dir:"*) ;;
