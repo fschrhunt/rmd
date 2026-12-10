@@ -1,0 +1,9 @@
+// rmd.update: lets update (github.com/arocomputer/update) keep rmd current.
+// Install it once:
+//   curl -fsSL https://get.fschrhunt.com/rmd/rmd.update -o ~/.config/update/rmd.update
+// and run "update service install", or "update ~/.config/update/rmd.update" by hand.
+
+update rmd
+
+source https://get.fschrhunt.com/rmd/
+key ed25519:PW5Nx4HCXLIW0DjgiPNBTDncbIZN6wPiLWgXGu1FqHk=

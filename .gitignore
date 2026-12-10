@@ -1,7 +1,7 @@
-__pycache__/
-*.egg-info/
-build/
+/rmd
 dist/
+*.release
+*.release.sig
 config.bat
 node_modules
 

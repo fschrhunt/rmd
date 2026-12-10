@@ -6,6 +6,6 @@
 
 - `./x check`: <!-- Record the result. -->
 
-<!-- Covers Python syntax/indentation, shell syntax, and offline mocked-ExifTool tests;
+<!-- Covers gofmt, go vet, shell syntax and tests with a stand-in ExifTool;
      this does not verify actual metadata removal. Record results and limitations.
      Add focused behavior tests and update affected usage docs when applicable. -->

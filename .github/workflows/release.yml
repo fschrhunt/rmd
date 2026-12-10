@@ -1,0 +1,63 @@
+name: Release
+
+# Pushing a tag vX.Y.Z releases rmd: the CI checks, static archives for macOS
+# and Linux with checksums, a release signed for update (rmd.release), published
+# on GitHub and so at get.fschrhunt.com/rmd, then a real install on both systems.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: ./x check
+      - name: Build archives and checksums
+        env:
+          TAG: ${{ github.ref_name }}
+        run: .github/release/package.sh "$TAG" dist
+      # rmd.release lists the archives' SHA-256s, signed with the key in rmd.update.
+      - name: Sign the release for update
+        uses: arocomputer/update@4954c389e1e51d651bcde2b33cbdf891e9330faa # v0.3.0
+        with:
+          key: ${{ secrets.UPDATE_KEY }}
+          name: rmd
+          version: ${{ github.ref_name }}
+          files: dist/rmd_${{ github.ref_name }}_*.tar.gz
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/*.tar.gz dist/checksums.txt rmd.release rmd.release.sig rmd.update \
+            --verify-tag --title "$TAG" --generate-notes
+
+  install:
+    needs: release
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the release as people will
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          sh install.sh --version "$TAG" --dir "$RUNNER_TEMP/rmd"
+          test "$("$RUNNER_TEMP/rmd/rmd" --version)" = "rmd $TAG"
