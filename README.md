@@ -11,26 +11,21 @@ Original files are never changed unless you explicitly use `--in-place`.
 
 ## Install
 
-rmd requires Python 3.9+ and ExifTool.
-
 ```bash
-# macOS
-brew install exiftool pipx
-
-pipx install rmd
+curl -fsSL https://get.fschrhunt.com/rmd/install.sh | sh
 ```
 
-Until the package is published, install directly from GitHub instead:
+The installer puts one static binary in `~/.local/bin` (macOS and Linux, Intel and Arm) after
+checking it against the release's checksums. rmd also needs ExifTool:
+`brew install exiftool` on macOS, `apt install libimage-exiftool-perl` on Debian and Ubuntu.
+
+To keep rmd current with [update](https://github.com/arocomputer/update), add its `.update` file:
 
 ```bash
-pipx install git+https://github.com/fschrhunt/rmd.git@main
+curl -fsSL https://get.fschrhunt.com/rmd/rmd.update -o ~/.config/update/rmd.update
 ```
 
-Or, from a checkout:
-
-```bash
-python3 -m pip install .
-```
+Or build from a checkout with Go: `go build -o rmd .`
 
 ## Use
 
@@ -63,17 +58,19 @@ Not every privacy risk is file metadata. In particular, rmd does **not** redact 
 
 ```bash
 ./x check
-./x test tests.test_cli.MainTests
+./x test -run TestRecursive
 ./x --help
 ```
 
-`./x` defaults to `check`: Python syntax and indentation validation, shell
-syntax, and the existing unittest suite. Checks do not rewrite source files or
-need ExifTool; subprocess calls are mocked. Python 3 is the only check dependency.
-CI runs the same command on pull requests and pushes to main. There is no
-formatter, linter package, build gate, or changelog convention
-in this checkout. Add focused tests for behavior changes and update this README
-when usage changes; explain N/A items in the pull request template.
+`./x` defaults to `check`: gofmt, go vet, shell syntax and `go test`. The tests use a
+stand-in ExifTool, so they need only Go. CI runs the same command on pull requests and
+pushes to main, and builds the release archives.
+
+## Release
+
+Push a tag: `git tag v0.2.0 && git push origin v0.2.0`. The Release workflow checks,
+builds static archives with checksums, signs `rmd.release` for update with the
+`UPDATE_KEY` secret, publishes the release, and installs it on Linux and macOS.
 
 ## License
 
