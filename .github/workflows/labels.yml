@@ -1,7 +1,7 @@
 name: Labels
 
 # Keeps this repository's labels in line with Aro's shared set and the areas and
-# platforms in .github/labels.json: https://github.com/arocomputer/actions#labels
+# platforms in .github/labels.json: https://github.com/fschrhunt/actions#labels
 on:
   push:
     branches: [main]
@@ -28,6 +28,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: arocomputer/actions/labels@eb7eb5c4b6964f4498ad9e74658089d3a3867397 # main
+      - uses: fschrhunt/actions/labels@6a1df51a00bd727451d5fe8b9aca4f62b9dd84ed # main
         with:
           token: ${{ github.token }}
