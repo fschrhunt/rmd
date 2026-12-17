@@ -1,5 +1,5 @@
 # Gives Dependabot's pull requests a title and description that say what they
-# update, with the updates action from fschrhunt/actions. It reads this
+# update, with the updates action from arocomputer/actions. It reads this
 # repository's default branch for what each dependency is for, and never checks
 # out or runs the pull request. Its edits start no workflows, so its own
 # rewrite doesn't run it again; when Dependabot rewrites a description, the
@@ -32,6 +32,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: fschrhunt/actions/updates@6a1df51a00bd727451d5fe8b9aca4f62b9dd84ed # main
+      - uses: arocomputer/actions/updates@14ff3b4e8358b05582c0a540bcf21d06e5ce393f # v1.1.0
         with:
           token: ${{ github.token }}
