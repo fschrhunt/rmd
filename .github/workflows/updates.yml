@@ -32,6 +32,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: fschrhunt/actions/updates@6a1df51a00bd727451d5fe8b9aca4f62b9dd84ed # main
+      - uses: fschrhunt/actions/updates@4b11c6c96102fae0f5b71589c3440d2bcb34acbb # v1.0.0
         with:
           token: ${{ github.token }}
