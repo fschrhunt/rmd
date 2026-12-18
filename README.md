@@ -57,6 +57,7 @@ Not every privacy risk is file metadata. In particular, rmd does **not** redact 
 ## Development
 
 ```bash
+./x hooks   # once per clone: the pre-commit hook
 ./x check
 ./x test -run TestRecursive
 ./x --help

@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 # Help succeeds; unsupported commands and extra arguments exit 2.
 usage() {
-    echo 'usage: ./x [check|test|--help]' >&2
+    echo 'usage: ./x [check|test|hooks|--help]' >&2
     echo 'check (default): gofmt, go vet, shell syntax and go test; test accepts go test arguments' >&2
     exit "${1:-2}"
 }
@@ -21,6 +21,10 @@ case "$command" in
         ./x test
         ;;
     test) go test "$@" ./... ;;
+    hooks)
+        [ "$#" -eq 0 ] || usage
+        npx --yes husky@9.1.7; printf 'Pre-commit hook installed (Husky).\n'
+        ;;
     -h|--help|help)
         [ "$#" -eq 0 ] || usage
         usage 0
