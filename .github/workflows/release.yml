@@ -31,7 +31,7 @@ jobs:
         run: .github/release/package.sh "$TAG" dist
       # rmd.release lists the archives' SHA-256s, signed with the key in rmd.update.
       - name: Sign the release for update
-        uses: arocomputer/update@4954c389e1e51d651bcde2b33cbdf891e9330faa # v0.3.0
+        uses: arocomputer/update@c5bba82bd6071d8a052000ccc0759f0236c417e1 # v0.5.0
         with:
           key: ${{ secrets.UPDATE_KEY }}
           name: rmd
